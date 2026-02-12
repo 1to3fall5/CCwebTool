@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1to3fall5 在线工具集</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent-color: #3b82f6;
+            --accent-hover: #2563eb;
+            --border-color: #334155;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            padding: 4rem 2rem 2rem;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(to right, #60a5fa, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        main {
+            flex: 1;
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            padding: 1rem;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 1rem;
+            padding: 2rem;
+            transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            border-color: var(--accent-color);
+        }
+
+        .card-icon {
+            font-size: 2rem;
+            color: var(--accent-color);
+            margin-bottom: 1.5rem;
+            width: 50px;
+            height: 50px;
+            background: rgba(59, 130, 246, 0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .card-subtitle {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            font-weight: 400;
+            margin-bottom: 0.75rem;
+            display: block;
+        }
+
+        .card-desc {
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            flex-grow: 1;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: auto;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-hover);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--text-primary);
+            color: var(--text-primary);
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-secondary);
+            border-top: 1px solid var(--border-color);
+            margin-top: 2rem;
+        }
+
+        .social-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            margin-left: 0.5rem;
+        }
+
+        .social-link:hover {
+            color: var(--accent-color);
+        }
+
+        /* Tool specific themes (optional) */
+        .skyflow .card-icon { color: #38bdf8; background: rgba(56, 189, 248, 0.1); }
+        .img2mesh .card-icon { color: #fbbf24; background: rgba(251, 191, 36, 0.1); }
+        .sprite .card-icon { color: #a78bfa; background: rgba(167, 139, 250, 0.1); }
+        .edge .card-icon { color: #34d399; background: rgba(52, 211, 153, 0.1); }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>在线工具集</h1>
+        <p class="subtitle">专注于游戏开发、3D 图形和图像处理的在线工具集合。</p>
+    </header>
+
+    <main>
+        <div class="tools-grid">
+            
+            <!-- SkyFlow Designer -->
+            <article class="card skyflow">
+                <div class="card-icon">
+                    <i class="fa-solid fa-wind"></i>
+                </div>
+                <h2 class="card-title">天空盒流动贴图</h2>
+                <span class="card-subtitle">SkyFlow Designer</span>
+                <p class="card-desc">
+                    专业的动态天空盒流动贴图（Flowmaps）制作工具。支持实时绘制流向矢量，并在 3D 场景中即时预览动画效果。
+                </p>
+                <div class="card-actions">
+                    <a href="https://1to3fall5.github.io/skyflow-designer/" target="_blank" class="btn btn-primary">
+                        <i class="fa-solid fa-play"></i> Open App
+                    </a>
+                    <a href="https://github.com/1to3fall5/skyflow-designer" target="_blank" class="btn btn-secondary">
+                        <i class="fa-brands fa-github"></i> Source
+                    </a>
+                </div>
+            </article>
+
+            <!-- img2mesh -->
+            <article class="card img2mesh">
+                <div class="card-icon">
+                    <i class="fa-solid fa-cube"></i>
+                </div>
+                <h2 class="card-title">PNG转3D网格</h2>
+                <span class="card-subtitle">img2mesh</span>
+                <p class="card-desc">
+                    PNG 转 3D 网格工具。基于 Web 的交互式工具，将 PNG 图片转换为 3D 网格模型，支持智能遮罩生成和 OBJ 导出。
+                </p>
+                <div class="card-actions">
+                    <a href="https://1to3fall5.github.io/img2mesh/" target="_blank" class="btn btn-primary">
+                        <i class="fa-solid fa-play"></i> Open App
+                    </a>
+                    <a href="https://github.com/1to3fall5/img2mesh" target="_blank" class="btn btn-secondary">
+                        <i class="fa-brands fa-github"></i> Source
+                    </a>
+                </div>
+            </article>
+
+            <!-- Sprite Slicer -->
+            <article class="card sprite">
+                <div class="card-icon">
+                    <i class="fa-solid fa-scissors"></i>
+                </div>
+                <h2 class="card-title">切片工具</h2>
+                <span class="card-subtitle">Sprite Slicer</span>
+                <p class="card-desc">
+                    游戏开发专用的精灵切片工具。支持自定义网格切片、智能去背、TGA 格式支持以及批量下载，大幅提升素材处理效率。
+                </p>
+                <div class="card-actions">
+                    <a href="https://1to3fall5.github.io/sprite-slicer/" target="_blank" class="btn btn-primary">
+                        <i class="fa-solid fa-play"></i> Open App
+                    </a>
+                    <a href="https://github.com/1to3fall5/sprite-slicer" target="_blank" class="btn btn-secondary">
+                        <i class="fa-brands fa-github"></i> Source
+                    </a>
+                </div>
+            </article>
+
+            <!-- EdgeExtender -->
+            <article class="card edge">
+                <div class="card-icon">
+                    <i class="fa-solid fa-expand"></i>
+                </div>
+                <h2 class="card-title">图片边缘扩展</h2>
+                <span class="card-subtitle">EdgeExtender</span>
+                <p class="card-desc">
+                    智能图片边缘扩展工具。利用 AI 技术自动无缝扩展图片边缘，支持实时预览和参数调节，适用于背景延伸等场景。
+                </p>
+                <div class="card-actions">
+                    <a href="https://1to3fall5.github.io/EdgeExtender/" target="_blank" class="btn btn-primary">
+                        <i class="fa-solid fa-play"></i> Open App
+                    </a>
+                    <a href="https://github.com/1to3fall5/EdgeExtender" target="_blank" class="btn btn-secondary">
+                        <i class="fa-brands fa-github"></i> Source
+                    </a>
+                </div>
+            </article>
+
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 1to3fall5. All rights reserved. <a href="https://github.com/1to3fall5" class="social-link" target="_blank"><i class="fa-brands fa-github"></i></a></p>
+    </footer>
+
+</body>
+</html>
